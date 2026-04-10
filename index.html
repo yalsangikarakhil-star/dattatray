@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Photography</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:#fff;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    z-index:1000;
+}
+
+nav h1{
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#aaa;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') no-repeat center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:60px;
+    text-transform:uppercase;
+    letter-spacing:5px;
+    background:rgba(0,0,0,0.5);
+    padding:20px;
+}
+
+/* GALLERY */
+.gallery{
+    padding:80px 50px;
+}
+
+.gallery h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
+
+.grid img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.grid img:hover{
+    transform:scale(1.1);
+    opacity:0.8;
+}
+
+/* ABOUT */
+.about{
+    padding:80px 50px;
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+}
+
+.about h2{
+    margin-bottom:20px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#111;
+    color:#777;
+}
+
+/* SCROLL ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>PHOTOGRAPHY</h1>
+    <ul>
+        <li>Home</li>
+        <li>Gallery</li>
+        <li>About</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h2>Capture Moments</h2>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery fade">
+    <h2>My Work</h2>
+    <div class="grid">
+        <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429">
+        <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+        <img src="https://images.unsplash.com/photo-1493244040629-496f6d136cc3">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about fade">
+    <h2>About Me</h2>
+    <p>I am a passionate photographer capturing beautiful moments and turning them into timeless memories.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Photography | Designed with ❤️</p>
+</footer>
+
+<script>
+// Scroll Animation
+const elements = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
